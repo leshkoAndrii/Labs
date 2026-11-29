@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ресурсний банк — Лешко Андрій</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f5f7fb;color:#202124;font:16px/1.6 Roboto,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.site-header{background:linear-gradient(135deg,#0b57d0,#1a73e8 55%,#4f9cf7);color:#fff;padding:34px 0 30px}
+.uni{font-size:12px;letter-spacing:.04em;text-transform:uppercase;opacity:.85;margin-bottom:12px}
+.site-header h1{margin:0 0 6px;font-size:30px;line-height:1.2;font-weight:700}
+.site-header p{margin:0;opacity:.92;font-size:15px}
+.tabs{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid #e2e8f0}
+.tabs .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 20px}
+.tab{padding:9px 16px;border-radius:999px;color:#5d6b7a;font-weight:600;text-decoration:none;white-space:nowrap;font-size:15px}
+.tab:hover{background:#eef2f7;color:#202124}
+.tab.active{background:#e8f0fe;color:#0b57d0}
+main{padding:28px 0 50px}
+h2{font-size:26px;margin:0 0 6px;font-weight:700}
+h3{font-size:18px;color:#0b57d0;margin:22px 0 8px;font-weight:600}
+h4{font-size:15px;color:#0b57d0;margin:0 0 8px;font-weight:600}
+p{margin:0 0 10px}
+ul{margin:0 0 10px;padding-left:20px}
+li{margin:4px 0}
+.lead{color:#5f6368;margin:0 0 18px;font-size:17px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px 18px;margin:0 0 14px;
+      box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0 16px;table-layout:fixed}
+th,td{border:1px solid #dadce0;padding:6px 8px;vertical-align:top;text-align:left;
+      overflow-wrap:anywhere;word-break:break-word}
+th{background:#eef4fd;color:#0b3f8f;font-weight:600}
+.note{background:#f1f5fd;border-left:3px solid #9dc0f5;padding:9px 12px;border-radius:0 8px 8px 0;
+      font-size:14px;color:#3c4043;margin:10px 0 14px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;
+     background:#e8f0fe;color:#0b57d0;font-weight:700;margin-bottom:8px}
+.mut{color:#5f6368;font-size:14px}
+a{color:#0b57d0}
+footer{border-top:1px solid #e2e8f0;background:#fff;padding:20px 0 30px;color:#5f6368;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){.grid,.grid3{grid-template-columns:1fr}table{font-size:11px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div class="uni">Карпатський національний університет · Кафедра математики та інформатики і методики навчання</div>
+    <h1>Сучасні освітні технології</h1>
+    <p>Портфоліо студента · Лешко Андрій · група СО(М)-31</p>
+  </div>
+</header>
+<nav class="tabs">
+  <div class="wrap">
+    <a class="tab" href="index.html">Головна</a>
+    <a class="tab" href="lab1.html">Практична робота №1</a>
+    <a class="tab active" href="bank.html">Ресурсний банк</a>
+  </div>
+</nav>
+<main class="wrap">
+<h2>Ресурсний банк</h2>
+<p class="lead">Добірка освітніх платформ і цифрових інструментів для уроків математики
+  та інформатики.</p>
+
+<div class="grid">
+  <div class="card">
+    <h4>Всеосвіта</h4>
+    <a href="https://vseosvita.ua" target="_blank" rel="noopener">vseosvita.ua</a>
+    <p class="mut">Готові розробки уроків, тести, олімпіадні завдання, вебінари, сертифікати.</p>
+  </div>
+  <div class="card">
+    <h4>EdPro</h4>
+    <a href="https://edpro.ua" target="_blank" rel="noopener">edpro.ua</a>
+    <p class="mut">mozaBook/mozaWeb, 3D-моделі, е-підручники, інтерактивні панелі, курси.</p>
+  </div>
+  <div class="card">
+    <h4>STEM в Україні</h4>
+    <a href="https://stemua.science" target="_blank" rel="noopener">stemua.science</a>
+    <p class="mut">Методики досліджень, STEM-проєкти, публікація власних робіт.</p>
+  </div>
+  <div class="card">
+    <h4>Блог Тетяни Пахомової</h4>
+    <a href="https://educationpakhomova.blogspot.com" target="_blank" rel="noopener">educationpakhomova.blogspot.com</a>
+    <p class="mut">Інструкції до цифрових інструментів, ШІ в освіті, готові матеріали.</p>
+  </div>
+  <div class="card">
+    <h4>Критичне мислення</h4>
+    <a href="https://www.criticalthinking.expert" target="_blank" rel="noopener">criticalthinking.expert</a>
+    <p class="mut">Курси з критичного мислення й медіаграмотності, методичні матеріали.</p>
+  </div>
+  <div class="card">
+    <h4>На Урок</h4>
+    <a href="https://naurok.com.ua" target="_blank" rel="noopener">naurok.com.ua</a>
+    <p class="mut">Тести, інтерактивні аркуші, дошка, ШІ-помічник, вебінари, олімпіади.</p>
+  </div>
+  <div class="card">
+    <h4>УМІТИ</h4>
+    <a href="https://umity.in.ua" target="_blank" rel="noopener">umity.in.ua</a>
+    <p class="mut">База ресурсів за класами й предметами, курси підвищення кваліфікації.</p>
+  </div>
+  <div class="card">
+    <h4>Prometheus</h4>
+    <a href="https://prometheus.org.ua" target="_blank" rel="noopener">prometheus.org.ua</a>
+    <p class="mut">Онлайн-курси (CS50, аналіз даних, ШІ), стипендіальні програми, сертифікати.</p>
+  </div>
+</div>
+
+<h3>Майбутні розробки</h3>
+<div class="card">
+  <p class="mut">Тут з'являтимуться авторські матеріали: інтерактивні аркуші, тести,
+    Desmos-активності та проєктні завдання для уроків математики й інформатики.</p>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 · Лешко Андрій · СО(М)-31</span>
+    <span>Дисципліна «Сучасні освітні технології»</span>
+  </div>
+</footer>
+</body>
+</html>
