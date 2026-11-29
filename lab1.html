@@ -43,6 +43,11 @@ a{color:#0b57d0}
 footer{border-top:1px solid #e2e8f0;background:#fff;padding:20px 0 30px;color:#5f6368;font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:760px){.grid,.grid3{grid-template-columns:1fr}table{font-size:11px}}
+/* режим вбудови (Google Sites): прибираємо власну шапку, меню й плитки */
+html.embedded .site-header,html.embedded .tabs,html.embedded #tiles{display:none}
+html.embedded main{padding:6px 0 26px}
+html.embedded .page-title{display:none}
+html.embedded footer{padding:16px 0 20px}
 </style>
 </head>
 <body>
@@ -62,7 +67,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </nav>
 <main class="wrap">
 
-<h2>Практична робота №1</h2>
+<h2 class="page-title">Практична робота №1</h2>
 <p class="lead">Інтерактивні технології навчання та цифрові освітні ресурси</p>
 <h2>1. Теоретична частина</h2>
 <p class="lead">Пасивне, активне та інтерактивне навчання; методи CLIL; ризики інтерактивної роботи.</p>
@@ -240,5 +245,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <span>Дисципліна «Сучасні освітні технології»</span>
   </div>
 </footer>
+<script>try{if(window.self!==window.top){document.documentElement.className+=" embedded"}}catch(e){document.documentElement.className+=" embedded"}</script>
 </body>
 </html>
