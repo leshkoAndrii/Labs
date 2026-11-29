@@ -43,11 +43,10 @@ a{color:#0b57d0}
 footer{border-top:1px solid #e2e8f0;background:#fff;padding:20px 0 30px;color:#5f6368;font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:760px){.grid,.grid3{grid-template-columns:1fr}table{font-size:11px}}
-/* режим вбудови (Google Sites): прибираємо власну шапку, меню й плитки */
-html.embedded .site-header,html.embedded .tabs,html.embedded #tiles{display:none}
+/* режим вбудови (Google Sites): прибираємо власну шапку, меню, плитки й колонтитул */
+html.embedded .site-header,html.embedded .tabs,html.embedded #tiles,html.embedded footer{display:none}
 html.embedded main{padding:6px 0 26px}
 html.embedded .page-title{display:none}
-html.embedded footer{padding:16px 0 20px}
 </style>
 </head>
 <body>
