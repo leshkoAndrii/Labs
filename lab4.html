@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Практична робота №4 — Лешко Андрій</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f5f7fb;color:#202124;font:16px/1.6 Roboto,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.site-header{background:linear-gradient(135deg,#0b57d0,#1a73e8 55%,#4f9cf7);color:#fff;padding:34px 0 30px}
+.uni{font-size:12px;letter-spacing:.04em;text-transform:uppercase;opacity:.85;margin-bottom:12px}
+.site-header h1{margin:0 0 6px;font-size:30px;line-height:1.2;font-weight:700}
+.site-header p{margin:0;opacity:.92;font-size:15px}
+.tabs{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid #e2e8f0}
+.tabs .wrap{display:flex;gap:8px;flex-wrap:wrap;padding:10px 20px}
+.tab{padding:9px 16px;border-radius:999px;color:#5d6b7a;font-weight:600;text-decoration:none;white-space:nowrap;font-size:15px}
+.tab:hover{background:#eef2f7;color:#202124}
+.tab.active{background:#e8f0fe;color:#0b57d0}
+main{padding:28px 0 50px}
+h2{font-size:26px;margin:0 0 6px;font-weight:700}
+h3{font-size:18px;color:#0b57d0;margin:22px 0 8px;font-weight:600}
+h4{font-size:15px;color:#0b57d0;margin:0 0 8px;font-weight:600}
+p{margin:0 0 10px}
+ul{margin:0 0 10px;padding-left:20px}
+ol{margin:0 0 10px;padding-left:22px}
+li{margin:4px 0}
+.lead{color:#5f6368;margin:0 0 18px;font-size:17px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px 18px;margin:0 0 14px;
+      box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0 16px;table-layout:fixed}
+th,td{border:1px solid #dadce0;padding:6px 8px;vertical-align:top;text-align:left;
+      overflow-wrap:anywhere;word-break:break-word}
+th{background:#eef4fd;color:#0b3f8f;font-weight:600}
+.note{background:#f1f5fd;border-left:3px solid #9dc0f5;padding:9px 12px;border-radius:0 8px 8px 0;
+      font-size:14px;color:#3c4043;margin:10px 0 14px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;
+     background:#e8f0fe;color:#0b57d0;font-weight:700;margin-bottom:8px}
+.mut{color:#5f6368;font-size:14px}
+a{color:#0b57d0}
+.cal-frame{display:block;width:100%;height:600px;border:1px solid #e2e8f0;border-radius:14px;background:#fff}
+.cal-placeholder{background:#fff;border:1px dashed #c7d3e3;border-radius:14px;padding:22px 18px;
+                 text-align:center;color:#5f6368;font-size:14px;margin:0 0 14px}
+.cal-placeholder p{margin:0 0 4px}
+footer{border-top:1px solid #e2e8f0;background:#fff;padding:20px 0 30px;color:#5f6368;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){.grid,.grid3{grid-template-columns:1fr}table{font-size:11px}}
+/* режим вбудови (Google Sites): прибираємо власну шапку, меню, плитки й колонтитул */
+html.embedded .site-header,html.embedded .tabs,html.embedded #tiles,html.embedded footer{display:none}
+html.embedded main{padding:6px 0 26px}
+html.embedded .page-title{display:none}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div class="uni">Карпатський національний університет · Кафедра математики та інформатики і методики навчання</div>
+    <h1>Сучасні освітні технології</h1>
+    <p>Портфоліо студента · Лешко Андрій · група СО(М)-31</p>
+  </div>
+</header>
+<nav class="tabs">
+  <div class="wrap">
+    <a class="tab" href="index.html">Головна</a>
+    <a class="tab" href="lab1.html">ПР №1</a>
+    <a class="tab" href="lab2.html">ПР №2</a>
+    <a class="tab" href="lab3.html">ПР №3</a>
+    <a class="tab active" href="lab4.html">ПР №4</a>
+    <a class="tab" href="bank.html">Ресурсний банк</a>
+  </div>
+</nav>
+<main class="wrap">
+<h2 class="page-title">Практична робота №4</h2>
+<p class="lead">Стаття проекту «Урок майбутнього!»: конспект уроку, блог учителя та макет стінгазети</p>
+
+<div class="card">
+  <h4>Мета роботи</h4>
+  <p>Підготувати статтю до проекту «Урок майбутнього!» за шаблоном; дібрати п’ять публікацій з теми уроку; створити блог учителя з дидактичними матеріалами; розробити макет стінгазети або постеру для групової роботи учнів.</p>
+</div>
+
+<h2>1. Обґрунтування вибору теми</h2>
+<p>Обрано тему <b>«Алгоритми з повторенням. Цикл while»</b> (інформатика, 8 клас). Тема належить до змістової лінії «Алгоритмізація та програмування» і йде одразу після лінійних алгоритмів та розгалужень, тому логічно завершує базову трійку конструкцій: послідовність — умова — повторення.</p>
+<p>Для «уроку майбутнього» ця тема зручна тим, що її можна пояснити без дошки й підручника: учні бачать результат коду одразу, експериментують із кількістю повторень і самі виявляють помилку «нескінченного циклу». Саме тому більшість матеріалів уроку — інтерактивні: онлайн-середовище Python, вправа LearningApps, спільний постер і тест із автоматичною перевіркою.</p>
+
+<h2>2. Паспорт уроку</h2>
+<table>
+  <thead>
+    <tr><th style="width:24%">Параметр</th><th>Значення</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Навчальний предмет</td><td>Інформатика</td></tr>
+    <tr><td>Клас, вік учнів</td><td>8 клас, 13–14 років</td></tr>
+    <tr><td>Тема уроку</td><td>Алгоритми з повторенням. Цикл while</td></tr>
+    <tr><td>Тип уроку</td><td>Урок засвоєння нових знань</td></tr>
+    <tr><td>Навчальна мета</td><td>Сформувати поняття циклічного алгоритму; навчити записувати цикл із передумовою мовою Python і розв’язувати задачі, де кількість повторень заздалегідь невідома.</td></tr>
+    <tr><td>Розвивальна мета</td><td>Розвивати алгоритмічне мислення, уміння формалізувати умову продовження циклу, знаходити помилки в готовому коді.</td></tr>
+    <tr><td>Виховна мета</td><td>Виховувати наполегливість, точність, відповідальність за результат і готовність допомагати однокласникам.</td></tr>
+    <tr><td>Обладнання</td><td>Комп’ютери або ноутбуки, проєктор, доступ до інтернету, онлайн-середовище Python, блог учителя, постер Padlet</td></tr>
+  </tbody>
+</table>
+
+<h2>3. Хід уроку</h2>
+<table>
+  <thead>
+    <tr><th style="width:9%">Час</th><th style="width:26%">Етап</th><th>Зміст діяльності</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>4 хв</td><td>Мотивація, повідомлення теми й мети</td><td>Проблемна ситуація: фрагмент програми з десятьма однаковими рядками. Питання «а якщо таких рядків тисяча?» підводить до теми. Огляд блогу й постера уроку.</td></tr>
+    <tr><td>7 хв</td><td>Перевірка домашнього завдання</td><td>Фронтальне опитування про властивості алгоритму та розгалуження; двоє учнів відновлюють блок-схему біля дошки; взаємоперевірка домашньої вправи за зразком.</td></tr>
+    <tr><td>6 хв</td><td>Актуалізація опорних знань</td><td>Ментальна карта «Алгоритм»; запитання «як зобразити дію, що повторюється?» — вихід на поняття «тіло циклу» та «умова продовження».</td></tr>
+    <tr><td>20 хв</td><td>Вивчення нового матеріалу</td><td>Пояснення будови циклу з передумовою, блок-схема, запис мовою Python. Пробні вправи (числа від 1 до 5), тренувальні (сума від 1 до 100, кількість цифр у числі, три спроби пароля), творча задача «зерна на шахівниці».</td></tr>
+    <tr><td>5 хв</td><td>Підсумки</td><td>Означення циклу, типові помилки (забутий лічильник, умова, що ніколи не стає хибною). Тест у Google Формах, рефлексія «зрозуміло / труднощі / де знадобиться».</td></tr>
+    <tr><td>3 хв</td><td>Домашнє завдання</td><td>Параграф підручника; програма «сума чисел до введення нуля». Додатково: власний приклад циклу на спільному постері.</td></tr>
+  </tbody>
+</table>
+
+<h2>4. Методичні та дидактичні матеріали</h2>
+<table>
+  <thead>
+    <tr><th style="width:34%">Матеріал</th><th style="width:18%">Сервіс</th><th>Призначення на уроці</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Блог учителя</td><td>Blogger</td><td>Усі матеріали уроку в одному місці: конспект, відео, тест, постер, домашнє завдання.</td></tr>
+    <tr><td>Макет стінгазети / постеру</td><td>Padlet</td><td>Групова робота: учні додають приклади циклів із життя й коментують роботи одне одного.</td></tr>
+    <tr><td>Тест (10 завдань)</td><td>Google Форми</td><td>Автоматична перевірка засвоєння на етапі підсумків.</td></tr>
+    <tr><td>Ментальна карта «Алгоритм»</td><td>Coogle / MindMeister</td><td>Актуалізація опорних знань, візуальне узагальнення.</td></tr>
+    <tr><td>Інтерактивна вправа</td><td>LearningApps</td><td>Розпізнавання циклу серед інших конструкцій.</td></tr>
+    <tr><td>Відеофрагмент</td><td>YouTube</td><td>Повторення вдома, для відсутніх на уроці.</td></tr>
+    <tr><td>Інфографіка</td><td>Canva</td><td>Три способи організувати повторення — наочність.</td></tr>
+    <tr><td>Середовище програмування</td><td>Python (онлайн)</td><td>Виконання програм без встановлення ПЗ.</td></tr>
+  </tbody>
+</table>
+
+<h2>5. П’ять публікацій до теми уроку</h2>
+<p>Дібрані джерела дають учням додаткові дані: від енциклопедичного пояснення до інтерактивної практики.</p>
+<table>
+  <thead>
+    <tr><th style="width:30%">Публікація</th><th>Що дає учням</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="https://uk.wikipedia.org/wiki/Цикл_(програмування)" target="_blank" rel="noopener">Вікіпедія — «Цикл (програмування)»</a></td>
+      <td>Означення, види циклів (з передумовою, післяумовою, лічильником), приклади різними мовами — для тих, хто хоче побачити тему ширше за підручник.</td>
+    </tr>
+    <tr>
+      <td><a href="https://docs.python.org/uk/3/tutorial/controlflow.html" target="_blank" rel="noopener">Офіційна документація Python (укр.) — керування потоком</a></td>
+      <td>Першоджерело: точний синтаксис while і for, приклади з break та else. Привчає читати документацію, а не лише відео.</td>
+    </tr>
+    <tr>
+      <td><a href="https://uk.khanacademy.org/computing" target="_blank" rel="noopener">Khan Academy — основи програмування й алгоритми</a></td>
+      <td>Покрокові відео з миттєвою практикою; можна повторити тему у власному темпі.</td>
+    </tr>
+    <tr>
+      <td><a href="https://code.org" target="_blank" rel="noopener">Code.org — інтерактивні курси</a></td>
+      <td>Ігрові завдання, де цикл треба застосувати, щоб персонаж дійшов до цілі: мотивація для учнів, яким складно з текстом.</td>
+    </tr>
+    <tr>
+      <td><a href="https://naurok.com.ua" target="_blank" rel="noopener">На Урок — методичні матеріали з інформатики</a></td>
+      <td>Готові конспекти, презентації та тести за темою — для самоперевірки й підготовки до контрольної.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>6. Блог учителя та макет стінгазети</h2>
+<p>Для уроку створено блог, де зібрано всі матеріали: конспект, відео, тест, постер і домашнє завдання. Постер Padlet використовується як шаблон стінгазети: учні додають приклади циклів із повсякденного життя й коментують роботи одне одного.</p>
+
+<div class="card">
+  <h4>Посилання на створені ресурси</h4>
+  <ul>
+    <li>Блог учителя: <span id="lnk-blog" class="mut">посилання додається</span></li>
+    <li>Макет стінгазети (Padlet): <span id="lnk-poster" class="mut">посилання додається</span></li>
+    <li>Тест до уроку (Google Форми): <span id="lnk-test" class="mut">посилання додається</span></li>
+  </ul>
+</div>
+
+<script>
+(function () {
+  try {
+    var p = new URLSearchParams(window.location.search);
+    var map = { 'lnk-blog': p.get('blog'), 'lnk-poster': p.get('poster'), 'lnk-test': p.get('test') };
+    for (var id in map) {
+      var url = map[id];
+      var el = document.getElementById(id);
+      if (!el || !url) continue;
+      el.className = '';
+      el.innerHTML = '<a href="' + url + '" target="_blank" rel="noopener">' + url + '</a>';
+    }
+  } catch (e) {}
+})();
+</script>
+
+<h2>7. Висновок</h2>
+<p>Стаття до проекту «Урок майбутнього!» показує, що цифрові інструменти не замінюють методику, а підсилюють її: блог збирає матеріали в одному місці, постер перетворює групову роботу на видимий результат, тест дає вчителю зворотний зв’язок за хвилину. Учень отримує не один підручник, а набір взаємопов’язаних ресурсів, до яких може повернутися будь-коли.</p>
+
+<h2>8. Рефлексія «3–2–1»</h2>
+<div class="grid3">
+  <div class="card">
+    <div class="num">3</div>
+    <h4>Нові інструменти</h4>
+    <ul>
+      <li>Шаблон статті проекту «Урок майбутнього!».</li>
+      <li>Blogger як хаб матеріалів уроку.</li>
+      <li>Padlet-шаблон для стінгазети.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="num">2</div>
+    <h4>Ідеї для практики</h4>
+    <ul>
+      <li>Кожен урок — окрема сторінка блогу з посиланнями.</li>
+      <li>Стінгазета класу як постійна дошка оголошень.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="num">1</div>
+    <h4>Труднощі</h4>
+    <p>Найскладніше — дібрати п’ять публікацій, які справді додають щось до уроку, а не повторюють підручник.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 · Лешко Андрій · СО(М)-31</span>
+    <span>Дисципліна «Сучасні освітні технології»</span>
+  </div>
+</footer>
+<script>try{if(window.self!==window.top){document.documentElement.className+=" embedded"}}catch(e){document.documentElement.className+=" embedded"}</script>
+</body>
+</html>
