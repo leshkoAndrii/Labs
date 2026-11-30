@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Практична робота №5 — Лешко Андрій</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f5f7fb;color:#202124;font:16px/1.6 Roboto,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.site-header{background:linear-gradient(135deg,#0b57d0,#1a73e8 55%,#4f9cf7);color:#fff;padding:34px 0 30px}
+.uni{font-size:12px;letter-spacing:.04em;text-transform:uppercase;opacity:.85;margin-bottom:12px}
+.site-header h1{margin:0 0 6px;font-size:30px;line-height:1.2;font-weight:700}
+.site-header p{margin:0;opacity:.92;font-size:15px}
+.tabs{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid #e2e8f0}
+.tabs .wrap{display:flex;gap:8px;flex-wrap:wrap;padding:10px 20px}
+.tab{padding:9px 16px;border-radius:999px;color:#5d6b7a;font-weight:600;text-decoration:none;white-space:nowrap;font-size:15px}
+.tab:hover{background:#eef2f7;color:#202124}
+.tab.active{background:#e8f0fe;color:#0b57d0}
+main{padding:28px 0 50px}
+h2{font-size:26px;margin:0 0 6px;font-weight:700}
+h3{font-size:18px;color:#0b57d0;margin:22px 0 8px;font-weight:600}
+h4{font-size:15px;color:#0b57d0;margin:0 0 8px;font-weight:600}
+p{margin:0 0 10px}
+ul{margin:0 0 10px;padding-left:20px}
+ol{margin:0 0 10px;padding-left:22px}
+li{margin:4px 0}
+.lead{color:#5f6368;margin:0 0 18px;font-size:17px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px 18px;margin:0 0 14px;
+      box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0 16px;table-layout:fixed}
+th,td{border:1px solid #dadce0;padding:6px 8px;vertical-align:top;text-align:left;
+      overflow-wrap:anywhere;word-break:break-word}
+th{background:#eef4fd;color:#0b3f8f;font-weight:600}
+.note{background:#f1f5fd;border-left:3px solid #9dc0f5;padding:9px 12px;border-radius:0 8px 8px 0;
+      font-size:14px;color:#3c4043;margin:10px 0 14px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;
+     background:#e8f0fe;color:#0b57d0;font-weight:700;margin-bottom:8px}
+.mut{color:#5f6368;font-size:14px}
+a{color:#0b57d0}
+.cal-frame{display:block;width:100%;height:600px;border:1px solid #e2e8f0;border-radius:14px;background:#fff}
+.cal-placeholder{background:#fff;border:1px dashed #c7d3e3;border-radius:14px;padding:22px 18px;
+                 text-align:center;color:#5f6368;font-size:14px;margin:0 0 14px}
+.cal-placeholder p{margin:0 0 4px}
+footer{border-top:1px solid #e2e8f0;background:#fff;padding:20px 0 30px;color:#5f6368;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){.grid,.grid3{grid-template-columns:1fr}table{font-size:11px}}
+/* режим вбудови (Google Sites): прибираємо власну шапку, меню, плитки й колонтитул */
+html.embedded .site-header,html.embedded .tabs,html.embedded #tiles,html.embedded footer{display:none}
+html.embedded main{padding:6px 0 26px}
+html.embedded .page-title{display:none}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div class="uni">Карпатський національний університет · Кафедра математики та інформатики і методики навчання</div>
+    <h1>Сучасні освітні технології</h1>
+    <p>Портфоліо студента · Лешко Андрій · група СО(М)-31</p>
+  </div>
+</header>
+<nav class="tabs">
+  <div class="wrap">
+    <a class="tab" href="index.html">Головна</a>
+    <a class="tab" href="lab1.html">ПР №1</a>
+    <a class="tab" href="lab2.html">ПР №2</a>
+    <a class="tab" href="lab3.html">ПР №3</a>
+    <a class="tab" href="lab4.html">ПР №4</a>
+    <a class="tab active" href="lab5.html">ПР №5</a>
+    <a class="tab" href="bank.html">Ресурсний банк</a>
+  </div>
+</nav>
+<main class="wrap">
+<h2 class="page-title">Практична робота №5</h2>
+<p class="lead">Навчальний проект «Урок майбутнього!»: пізнавальна гра, публікація, відео, програмні засоби та електронний журнал</p>
+
+<div class="card">
+  <h4>Мета роботи</h4>
+  <p>Створити комплект цифрових матеріалів до уроку інформатики: пізнавальну гру для перевірки знань, публікацію-буклет, відеофрагмент, добірку спеціалізованих програмних засобів та електронний журнал оцінок у Google Таблицях.</p>
+</div>
+
+<h2>1. Теоретична основа: інтерактивні технології</h2>
+<p>Інтерактивні технології навчання дослідники (О. Пометун, Л. Пироженко) поділяють на чотири групи: <b>парне навчання</b>, <b>фронтальне навчання</b>, <b>навчання у грі</b> та <b>навчання у дискусії</b>. Кожна група дає різний результат: пара — глибину засвоєння, фронтальна робота — охоплення класу, гра — мотивацію, дискусія — критичне мислення.</p>
+<p>Ігрова модель має чотири етапи: орієнтація (введення в тему й правила), підготовка (сценарій, ролі, завдання), основна частина (сама гра) та обговорення. Саме тому пізнавальна гра в цьому уроці не «розвага наприкінці», а повноцінний етап перевірки знань з обов’язковим підсумковим обговоренням.</p>
+<div class="note">Дослідження показують: засвоєння матеріалу зростає у кілька разів, якщо учень не слухає готове, а діє сам — грає, сперечається, пояснює іншому.</div>
+
+<h2>2. Пізнавальна гра «Цикл-детектив»</h2>
+<p>Гра створена в <b>LearningApps</b> у форматі «Знайди пару» з елементами вікторини. Тема — «Алгоритми з повторенням. Цикл while» (8 клас). Мета: перевірити, чи учень розрізняє цикл серед інших конструкцій, розуміє роль умови та лічильника, бачить помилку нескінченного циклу.</p>
+
+<table>
+  <thead>
+    <tr><th style="width:5%">№</th><th style="width:32%">Завдання</th><th style="width:25%">Варіанти</th><th>Правильна відповідь і пояснення</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>Яка конструкція повторює дію, поки умова істинна?</td><td>if / while / print / def</td><td><b>while</b> — цикл із передумовою: тіло виконується, доки умова істинна.</td></tr>
+    <tr><td>2</td><td>Скільки разів виконається тіло: <code>i = 0; while i &lt; 5: i += 1</code></td><td>4 / 5 / 6 / нескінченно</td><td><b>5</b> — для i = 0, 1, 2, 3, 4.</td></tr>
+    <tr><td>3</td><td>Що буде, якщо забути змінити лічильник?</td><td>помилка синтаксису / нескінченний цикл / цикл не почнеться / програма завершиться</td><td><b>Нескінченний цикл</b>: умова ніколи не стане хибною.</td></tr>
+    <tr><td>4</td><td>Знайди пару: «тіло циклу»</td><td>—</td><td>Команди, які повторюються на кожній ітерації.</td></tr>
+    <tr><td>5</td><td>Який цикл доречний, коли кількість повторень невідома?</td><td>for / while / if / else</td><td><b>while</b> — умова перевіряється перед кожною ітерацією.</td></tr>
+    <tr><td>6</td><td>Що виведе: <code>n = 3; while n &gt; 0: print(n); n -= 1</code></td><td>1 2 3 / 3 2 1 / 3 3 3 / нічого</td><td><b>3 2 1</b> — зворотний відлік.</td></tr>
+    <tr><td>7</td><td>Логічне: скільки разів виконається цикл, якщо умова хибна від початку?</td><td>0 / 1 / 2 / нескінченно</td><td><b>0</b> — цикл із передумовою не виконується жодного разу.</td></tr>
+    <tr><td>8</td><td>Підвищена складність: сума чисел 1..100</td><td>5050 / 5000 / 4950 / 10100</td><td><b>5050</b> — сума арифметичної прогресії; перевіряється програмою.</td></tr>
+  </tbody>
+</table>
+
+<div class="card">
+  <h4>Правила та оцінювання</h4>
+  <ul>
+    <li>Гра в парах: кожна пара проходить 8 завдань, час — 7 хвилин.</li>
+    <li>За кожну правильну пару — 1 бал; максимум 8 балів.</li>
+    <li>Після гри — обговорення: які завдання викликали сумнів і чому.</li>
+  </ul>
+</div>
+
+<h2>3. Публікація «Цикл за 5 хвилин» (Canva)</h2>
+<p>Буклет на один аркуш A4 (двосторонній) створено в Canva. Призначення — ознайомити учнів із темою до уроку й дати пам’ятку після нього.</p>
+
+<table>
+  <thead>
+    <tr><th style="width:24%">Блок буклету</th><th>Зміст</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Заголовок</td><td>«Цикл за 5 хвилин: як змусити комп’ютер повторити дію»</td></tr>
+    <tr><td>Що таке цикл</td><td>Коротке означення + аналогія: «крок за кроком, поки не дійдеш до дверей».</td></tr>
+    <tr><td>Будова</td><td>Схема: умова → тіло циклу → зміна лічильника → повернення до умови.</td></tr>
+    <tr><td>Приклад коду</td><td>Скріншот програми зворотного відліку з коментарями до рядків.</td></tr>
+    <tr><td>Три помилки</td><td>Забутий лічильник; умова, що ніколи не стає хибною; зміна лічильника не в той бік.</td></tr>
+    <tr><td>Спробуй сам</td><td>QR-код на гру LearningApps і на онлайн-середовище Python.</td></tr>
+  </tbody>
+</table>
+
+<h2>4. Відеоматеріали</h2>
+<p>Відео «Цикл while за 3 хвилини» змонтовано самостійно (запис екрана + озвучення). Використовується на етапі пояснення та для учнів, відсутніх на уроці.</p>
+
+<table>
+  <thead>
+    <tr><th style="width:10%">Час</th><th style="width:26%">Кадр</th><th>Що відбувається</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>0:00–0:20</td><td>Заставка</td><td>Назва відео, тема уроку, клас.</td></tr>
+    <tr><td>0:20–1:00</td><td>Проблема</td><td>Десять однакових рядків коду на екрані; питання «а якщо тисяча?».</td></tr>
+    <tr><td>1:00–1:50</td><td>Пояснення</td><td>Будова while: умова, тіло, зміна лічильника; анімація блок-схеми.</td></tr>
+    <tr><td>1:50–2:30</td><td>Демонстрація</td><td>Запуск програми зворотного відліку; показ нескінченного циклу й зупинка.</td></tr>
+    <tr><td>2:30–3:00</td><td>Підсумок</td><td>Три правила безпечного циклу; запрошення до гри.</td></tr>
+  </tbody>
+</table>
+
+<h2>5. Спеціалізовані програмні засоби</h2>
+<p>Дібрані засоби підтримують різні етапи роботи з темою: від написання коду до перевірки фактів і перекладу документації.</p>
+
+<table>
+  <thead>
+    <tr><th style="width:24%">Категорія</th><th style="width:24%">Засіб</th><th>Як використати на уроці</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Обчислювальні програми</td><td>Python (IDLE), Google Colab</td><td>Виконання програм циклу, експерименти з кількістю ітерацій без встановлення ПЗ.</td></tr>
+    <tr><td>Онлайн-середовище</td><td>Replit</td><td>Швидкий запуск коду на шкільних комп’ютерах із будь-якої операційної системи.</td></tr>
+    <tr><td>Схеми й блок-схеми</td><td>draw.io</td><td>Побудова блок-схеми циклу, порівняння з розгалуженням.</td></tr>
+    <tr><td>Стрічка часу</td><td>Timeline JS</td><td>Історія мов програмування: від машинних кодів до Python — для міжпредметного контексту.</td></tr>
+    <tr><td>Бібліотеки й колекції</td><td>Google Книги, Google Arts &amp; Culture</td><td>Пошук підручників і матеріалів про історію обчислювальної техніки.</td></tr>
+    <tr><td>Словники</td><td>Словник іншомовних слів, Горох</td><td>Пояснення термінів «ітерація», «алгоритм», «рекурсія».</td></tr>
+    <tr><td>Перекладачі</td><td>Google Перекладач</td><td>Читання англомовної документації Python і повідомлень про помилки.</td></tr>
+    <tr><td>Довідкові системи</td><td>docs.python.org</td><td>Перевірка синтаксису та прикладів із першоджерела.</td></tr>
+  </tbody>
+</table>
+
+<h2>6. Електронний журнал оцінок</h2>
+<p>Журнал створено в Google Таблицях на основі шаблону «Електронний журнал». Він автоматично рахує середній бал, кількість пропусків і якість знань, тому вчителю не потрібно перераховувати вручну.</p>
+
+<table>
+  <thead>
+    <tr><th style="width:22%">Аркуш / колонка</th><th>Призначення та формули</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Аркуш «Журнал»</td><td>Список учнів, 6 навчальних тем (дати), оцінки 1–12, позначка «н» для відсутніх.</td></tr>
+    <tr><td>Середній бал</td><td><code>=IFERROR(ROUND(AVERAGE(C2:H2),2),"")</code> — середнє за темами, порожні клітинки ігноруються.</td></tr>
+    <tr><td>Кількість оцінок</td><td><code>=COUNT(C2:H2)</code> — скільки робіт оцінено.</td></tr>
+    <tr><td>Пропуски</td><td><code>=COUNTIF(C2:H2,"н")</code> — кількість відсутностей.</td></tr>
+    <tr><td>Аркуш «Підсумки»</td><td>Середній бал класу, успішність (<code>COUNTIF&gt;=4</code>), якість знань (<code>COUNTIF&gt;=7</code>), кількість учнів.</td></tr>
+    <tr><td>Умовне форматування</td><td>Кольорова шкала на оцінках: низькі — червоні, високі — зелені.</td></tr>
+    <tr><td>Діаграма</td><td>Стовпчикова діаграма середніх балів — для наочності на батьківських зборах.</td></tr>
+  </tbody>
+</table>
+
+<div class="card">
+  <h4>Посилання на створені матеріали</h4>
+  <ul>
+    <li>Пізнавальна гра (LearningApps): <span id="lnk-game" class="mut">посилання додається</span></li>
+    <li>Публікація-буклет (Canva): <span id="lnk-canva" class="mut">посилання додається</span></li>
+    <li>Відео до уроку (YouTube): <span id="lnk-video" class="mut">посилання додається</span></li>
+    <li>Електронний журнал (Google Таблиці): <span id="lnk-journal" class="mut">посилання додається</span></li>
+  </ul>
+</div>
+
+<script>
+(function () {
+  try {
+    var p = new URLSearchParams(window.location.search);
+    var map = {
+      'lnk-game': p.get('game'),
+      'lnk-canva': p.get('canva'),
+      'lnk-video': p.get('video'),
+      'lnk-journal': p.get('journal')
+    };
+    for (var id in map) {
+      var url = map[id];
+      var el = document.getElementById(id);
+      if (!el || !url) continue;
+      el.className = '';
+      el.innerHTML = '<a href="' + url + '" target="_blank" rel="noopener">' + url + '</a>';
+    }
+  } catch (e) {}
+})();
+</script>
+
+<h2>7. Інтерактивні методи в уроці</h2>
+<table>
+  <thead>
+    <tr><th style="width:24%">Метод</th><th style="width:20%">Сервіс</th><th>Місце в уроці</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Мозковий штурм</td><td>Padlet</td><td>Мотивація: «де в житті ми повторюємо дії?» — 3 хвилини, ідеї на спільній дошці.</td></tr>
+    <tr><td>Навчальний квест</td><td>LearningApps</td><td>Перевірка знань: 8 завдань у парах.</td></tr>
+    <tr><td>Ажурна пилка</td><td>Canva / Padlet</td><td>Групи експертів: будова циклу, типи циклів, помилки, приклади застосування.</td></tr>
+    <tr><td>Дебати</td><td>Kialo Edu</td><td>Дискусія «Чи потрібно вчити цикли, якщо є готові бібліотеки?».</td></tr>
+    <tr><td>Інфографіка</td><td>Canva</td><td>Підсумок теми у вигляді схеми на дошці оголошень.</td></tr>
+    <tr><td>Формувальне оцінювання</td><td>Google Форми</td><td>Тест наприкінці уроку з автоматичною перевіркою.</td></tr>
+  </tbody>
+</table>
+
+<h2>8. Висновок</h2>
+<p>Комплект матеріалів закриває повний цикл уроку: гра перевіряє розуміння, буклет дає опору для повторення, відео пояснює тему ще раз у зручному темпі, програмні засоби забезпечують практику, а електронний журнал знімає рутину з оцінювання. Учень отримує не один підручник, а набір взаємопов’язаних ресурсів.</p>
+
+<h2>9. Рефлексія «3–2–1»</h2>
+<div class="grid3">
+  <div class="card">
+    <div class="num">3</div>
+    <h4>Нові інструменти</h4>
+    <ul>
+      <li>LearningApps для гри-перевірки.</li>
+      <li>Canva для буклету з QR-кодами.</li>
+      <li>Формули Google Таблиць для журналу.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="num">2</div>
+    <h4>Ідеї для практики</h4>
+    <ul>
+      <li>Один буклет на кожну важку тему семестру.</li>
+      <li>Журнал із автоматичною діаграмою для батьківських зборів.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="num">1</div>
+    <h4>Труднощі</h4>
+    <p>Найскладніше — зробити відео коротким: три хвилини вимагають жорсткого відбору матеріалу.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 · Лешко Андрій · СО(М)-31</span>
+    <span>Дисципліна «Сучасні освітні технології»</span>
+  </div>
+</footer>
+<script>try{if(window.self!==window.top){document.documentElement.className+=" embedded"}}catch(e){document.documentElement.className+=" embedded"}</script>
+</body>
+</html>
