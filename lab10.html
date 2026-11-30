@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Практична робота №10 — Лешко Андрій</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f5f7fb;color:#202124;font:16px/1.6 Roboto,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.site-header{background:linear-gradient(135deg,#0b57d0,#1a73e8 55%,#4f9cf7);color:#fff;padding:34px 0 30px}
+.uni{font-size:12px;letter-spacing:.04em;text-transform:uppercase;opacity:.85;margin-bottom:12px}
+.site-header h1{margin:0 0 6px;font-size:30px;line-height:1.2;font-weight:700}
+.site-header p{margin:0;opacity:.92;font-size:15px}
+.tabs{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid #e2e8f0}
+.tabs .wrap{display:flex;gap:8px;flex-wrap:wrap;padding:10px 20px}
+.tab{padding:9px 16px;border-radius:999px;color:#5d6b7a;font-weight:600;text-decoration:none;white-space:nowrap;font-size:15px}
+.tab:hover{background:#eef2f7;color:#202124}
+.tab.active{background:#e8f0fe;color:#0b57d0}
+main{padding:28px 0 50px}
+h2{font-size:26px;margin:0 0 6px;font-weight:700}
+h3{font-size:18px;color:#0b57d0;margin:22px 0 8px;font-weight:600}
+h4{font-size:15px;color:#0b57d0;margin:0 0 8px;font-weight:600}
+p{margin:0 0 10px}
+ul{margin:0 0 10px;padding-left:20px}
+ol{margin:0 0 10px;padding-left:22px}
+li{margin:4px 0}
+.lead{color:#5f6368;margin:0 0 18px;font-size:17px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px 18px;margin:0 0 14px;
+      box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0 16px;table-layout:fixed}
+th,td{border:1px solid #dadce0;padding:6px 8px;vertical-align:top;text-align:left;
+      overflow-wrap:anywhere;word-break:break-word}
+th{background:#eef4fd;color:#0b3f8f;font-weight:600}
+.note{background:#f1f5fd;border-left:3px solid #9dc0f5;padding:9px 12px;border-radius:0 8px 8px 0;
+      font-size:14px;color:#3c4043;margin:10px 0 14px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;
+     background:#e8f0fe;color:#0b57d0;font-weight:700;margin-bottom:8px}
+.mut{color:#5f6368;font-size:14px}
+a{color:#0b57d0}
+.cal-frame{display:block;width:100%;height:600px;border:1px solid #e2e8f0;border-radius:14px;background:#fff}
+.cal-placeholder{background:#fff;border:1px dashed #c7d3e3;border-radius:14px;padding:22px 18px;
+                 text-align:center;color:#5f6368;font-size:14px;margin:0 0 14px}
+.cal-placeholder p{margin:0 0 4px}
+footer{border-top:1px solid #e2e8f0;background:#fff;padding:20px 0 30px;color:#5f6368;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){.grid,.grid3{grid-template-columns:1fr}table{font-size:11px}}
+/* режим вбудови (Google Sites): прибираємо власну шапку, меню, плитки й колонтитул */
+html.embedded .site-header,html.embedded .tabs,html.embedded #tiles,html.embedded footer{display:none}
+html.embedded main{padding:6px 0 26px}
+html.embedded .page-title{display:none}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div class="uni">Карпатський національний університет · Кафедра математики та інформатики і методики навчання</div>
+    <h1>Сучасні освітні технології</h1>
+    <p>Портфоліо студента · Лешко Андрій · група СО(М)-31</p>
+  </div>
+</header>
+<nav class="tabs">
+  <div class="wrap">
+    <a class="tab" href="index.html">Головна</a>
+    <a class="tab" href="lab1.html">ПР №1</a>
+    <a class="tab" href="lab2.html">ПР №2</a>
+    <a class="tab" href="lab3.html">ПР №3</a>
+    <a class="tab" href="lab4.html">ПР №4</a>
+    <a class="tab" href="lab5.html">ПР №5</a>
+    <a class="tab" href="lab6.html">ПР №6</a>
+    <a class="tab" href="lab7.html">ПР №7</a>
+    <a class="tab" href="lab8.html">ПР №8</a>
+    <a class="tab" href="lab9.html">ПР №9</a>
+    <a class="tab active" href="lab10.html">ПР №10</a>
+    <a class="tab" href="bank.html">Ресурсний банк</a>
+  </div>
+</nav>
+<main class="wrap">
+<h2 class="page-title">Практична робота №10</h2>
+<p class="lead">Цифрові сервіси вчителя: Trello, Draw.io, Kahoot і ThingLink (тема «Квадратні рівняння», 8 клас)</p>
+<div class="card"><h4>Мета роботи</h4><p>Ознайомитися з технологіями блочного та диференційованого навчання; опрацювати сервіси Trello, Draw.io, Kahoot і ThingLink та спроєктувати з їх допомогою навчальні матеріали з теми «Квадратні рівняння».</p></div>
+<h2>1. Теоретична частина</h2>
+<h3>1.1. Технологія рівневої диференціації на основі обов’язкових результатів</h3><p>Автор-розробник — В. Фірсов. Передбачає два рівні: обов’язковий базовий для всіх учнів і підвищений для глибшого опанування предмета. Обов’язкові результати відомі учням заздалегідь, а базовий рівень є передумовою переходу до підвищеного. Прогалини усувають систематично: учень доздає лише те, що ще не засвоїв.</p><h3>1.2. Технологія модульно-блочного навчання</h3><p>Автори-розробники — Г. Лєвітас, В. Гузєєв. Основною одиницею є не окремий урок, а модуль (цикл уроків). У структурі з чотирьох уроків: вивчення нового матеріалу, узагальнення, закріплення та корекція. Важливу роль відіграють конспект і зошит із друкованою основою.</p><h3>1.3. Технологія блочно-консультативного навчання</h3><p>Серед авторів-розробників — П. Ерднієв, П. Ібрагімов, М. Щетінін, Н. Ґудзик, В. Шаталов. Матеріал подають логічно завершеними блоками й супроводжують систематичними консультаціями вчителя та учнів-консультантів. Етапи: лекція, семінари, практикум, уроки розв’язування задач, залік, уроки цікавих повідомлень.</p><h3>1.4. Порівняння та застосування до теми</h3><table><thead><tr><th style="width:21%">Технологія</th><th style="width:22%">Провідна ідея</th><th style="width:26%">Контроль</th><th>Приклад для квадратних рівнянь</th></tr></thead><tbody><tr><td>Рівневої диференціації</td><td>Обов’язковий і підвищений рівні</td><td>Зараховано / не зараховано за обов’язковий рівень; вища оцінка за вищі досягнення</td><td>Базовий: розв’язати за формулою. Підвищений: задачі з параметром</td></tr>
+<tr><td>Модульно-блочна</td><td>Цикл уроків із чіткою структурою</td><td>Програмовані опитування, контрольні, заліки</td><td>Нове → узагальнення → закріплення → корекція</td></tr>
+<tr><td>Блочно-консультативна</td><td>Великі блоки матеріалу й консультації</td><td>Попередній, поточний, тематичний; залік</td><td>Лекція про всі види рівнянь, потім семінар, практикум і залік</td></tr>
+</tbody></table>
+<h2>2. Trello</h2><p>Trello — система керування проєктами компанії Atlassian, що використовує підхід канбан. Застосунок створено у Fog Creek Software та запущено у 2011 році; у 2014 році Trello виділили в окрему компанію в Нью-Йорку, а у 2017 році її придбала Atlassian. <b>Дошка</b> містить <b>списки</b>, а списки — <b>картки</b> із завданнями. Картки переміщують між списками відповідно до етапу роботи; їм можна призначати виконавців.</p><h3>План дошки «Урок: квадратні рівняння»</h3><p>Списки: <b>Заплановано → У роботі → Перевірка → Готово</b>.</p><table><thead><tr><th style="width:28%">Картка</th><th style="width:34%">Чек-лист</th><th>Умова переходу в «Готово»</th></tr></thead><tbody><tr><td>Цілі та план уроку</td><td>SMART-цілі; хронометраж</td><td>Разом 45 хвилин, цілі вимірювані</td></tr>
+<tr><td>Блок-схема в Draw.io</td><td>Усі випадки; підписи «Так / Ні»</td><td>Схему перевірено на трьох рівняннях</td></tr>
+<tr><td>Вікторина Kahoot</td><td>10 запитань; правильні відповіді</td><td>Пробне проходження без помилок</td></tr>
+<tr><td>Плакат ThingLink</td><td>Зображення; 6 маркерів</td><td>Усі маркери відкриваються</td></tr>
+<tr><td>Завдання двох рівнів</td><td>Базовий і підвищений</td><td>Є ключі відповідей</td></tr>
+<tr><td>Рефлексія</td><td>3 запитання exit ticket</td><td>Форму перевірено</td></tr>
+</tbody></table>
+<p><b>Посилання на дошку:</b> <span id="lnk-trello" class="mut">посилання додається</span></p><h2>3. Draw.io</h2><p>Draw.io (diagrams.net) — сервіс для побудови схем і діаграм. Продукт для уроку — блок-схема алгоритму розв’язування рівняння ax² + bx + c = 0. Її можна використати під час пояснення та як інструкцію для самостійної роботи. Тема поєднує математику з алгоритмами з розгалуженням.</p><div class="card"><svg viewBox="0 0 730 756" style="display:block;width:100%;max-width:680px;margin:auto;font-size:14px" role="img" aria-label="Блок-схема розв’язування квадратного рівняння"><defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#3c4043"/></marker></defs><polyline fill="none" stroke="#3c4043" marker-end="url(#ar)" points="330.0,54 330.0,84"/><polyline fill="none" stroke="#3c4043" marker-end="url(#ar)" points="330.0,132 330.0,162"/><polyline fill="none" stroke="#3c4043" marker-end="url(#ar)" points="415,202.0 488,202.0"/><text x="429" y="195.0">Так</text><polyline fill="none" stroke="#3c4043" marker-end="url(#ar)" points="330.0,242 330.0,274"/><text x="338.0" y="260">Ні</text><polyline fill="none" stroke="#3c4043" marker-end="url(#ar)" points="330.0,322 330.0,352"/><polyline fill="none" stroke="#3c4043" marker-end="url(#ar)" points="415,392.0 488,392.0"/><text x="429" y="385.0">Так</text><polyline fill="none" stroke="#3c4043" marker-end="url(#ar)" points="330.0,432 330.0,464"/><text x="338.0" y="450">Ні</text><polyline fill="none" stroke="#3c4043" marker-end="url(#ar)" points="415,504.0 488,504.0"/><text x="429" y="497.0">Так</text><polyline fill="none" stroke="#3c4043" marker-end="url(#ar)" points="330.0,544 330.0,580"/><text x="338.0" y="562">Ні</text><polyline fill="none" stroke="#3c4043" marker-end="url(#ar)" points="330.0,650 330.0,700"/><polyline fill="none" stroke="#3c4043" marker-end="url(#ar)" points="670,202.0 710,202.0 710,722.0 410,722.0"/><polyline fill="none" stroke="#3c4043" marker-end="url(#ar)" points="670,392.0 710,392.0 710,722.0 410,722.0"/><polyline fill="none" stroke="#3c4043" marker-end="url(#ar)" points="670,504.0 710,504.0 710,722.0 410,722.0"/><ellipse cx="330.0" cy="32.0" rx="80.0" ry="22.0" fill="#e8f0fe" stroke="#0b57d0" stroke-width="1.5"/><text x="330.0" y="37.0" text-anchor="middle" fill="#202124">Початок</text><polygon points="251,84 425,84 409,132 235,132" fill="#e8f0fe" stroke="#0b57d0" stroke-width="1.5"/><text x="330.0" y="113.0" text-anchor="middle" fill="#202124">Ввести a, b, c</text><polygon points="330.0,162 415,202.0 330.0,242 245,202.0" fill="#e8f0fe" stroke="#0b57d0" stroke-width="1.5"/><text x="330.0" y="207.0" text-anchor="middle" fill="#202124">a = 0?</text><polygon points="496,178 670,178 654,226 480,226" fill="#e8f0fe" stroke="#0b57d0" stroke-width="1.5"/><text x="575.0" y="207.0" text-anchor="middle" fill="#202124">Рівняння не квадратне</text><rect x="235" y="274" width="190" height="48" fill="#e8f0fe" stroke="#0b57d0" stroke-width="1.5"/><text x="330.0" y="303.0" text-anchor="middle" fill="#202124">D = b² − 4ac</text><polygon points="330.0,352 415,392.0 330.0,432 245,392.0" fill="#e8f0fe" stroke="#0b57d0" stroke-width="1.5"/><text x="330.0" y="397.0" text-anchor="middle" fill="#202124">D &lt; 0?</text><polygon points="496,368 670,368 654,416 480,416" fill="#e8f0fe" stroke="#0b57d0" stroke-width="1.5"/><text x="575.0" y="397.0" text-anchor="middle" fill="#202124">Дійсних коренів немає</text><polygon points="330.0,464 415,504.0 330.0,544 245,504.0" fill="#e8f0fe" stroke="#0b57d0" stroke-width="1.5"/><text x="330.0" y="509.0" text-anchor="middle" fill="#202124">D = 0?</text><polygon points="496,480 670,480 654,528 480,528" fill="#e8f0fe" stroke="#0b57d0" stroke-width="1.5"/><text x="575.0" y="509.0" text-anchor="middle" fill="#202124">x = −b / (2a)</text><polygon points="226,580 450,580 434,650 210,650" fill="#e8f0fe" stroke="#0b57d0" stroke-width="1.5"/><text x="330.0" y="610.0" text-anchor="middle" fill="#202124">x₁ = (−b − √D) / (2a)</text><text x="330.0" y="630.0" text-anchor="middle" fill="#202124">x₂ = (−b + √D) / (2a)</text><ellipse cx="330.0" cy="722.0" rx="80.0" ry="22.0" fill="#e8f0fe" stroke="#0b57d0" stroke-width="1.5"/><text x="330.0" y="727.0" text-anchor="middle" fill="#202124">Кінець</text></svg></div><p><b>Посилання на схему:</b> <span id="lnk-drawio" class="mut">посилання додається</span></p><h2>4. Kahoot</h2><p>Kahoot — сервіс для ігрових вікторин. Нижче — зміст вікторини «Квадратні рівняння» для актуалізації та закріплення. Правильну відповідь позначено ✔.</p><table><thead><tr><th style="width:6%">№</th><th style="width:54%">Запитання</th><th>Варіанти відповідей</th></tr></thead><tbody><tr><td>1</td><td>Яке з рівнянь є квадратним?</td><td>2x + 5 = 0<br>✔ <b>x² − 3x + 1 = 0</b><br>x³ − 1 = 0<br>5 / x = 2</td></tr>
+<tr><td>2</td><td>Чому дорівнює b у рівнянні 2x² − 7x + 3 = 0?</td><td>2<br>7<br>✔ <b>−7</b><br>3</td></tr>
+<tr><td>3</td><td>За якою формулою обчислюють дискримінант?</td><td>✔ <b>D = b² − 4ac</b><br>D = b² + 4ac<br>D = b − 4ac<br>D = 4ac − b²</td></tr>
+<tr><td>4</td><td>Чому дорівнює D для x² − 5x + 6 = 0?</td><td>49<br>−1<br>25<br>✔ <b>1</b></td></tr>
+<tr><td>5</td><td>Скільки дійсних коренів має рівняння, якщо D &lt; 0?</td><td>Два<br>✔ <b>Жодного</b><br>Один<br>Безліч</td></tr>
+<tr><td>6</td><td>Скільки різних коренів має квадратне рівняння, якщо D = 0?</td><td>Жодного<br>Два<br>✔ <b>Один</b><br>Безліч</td></tr>
+<tr><td>7</td><td>Знайди корені рівняння x² − 7x + 12 = 0</td><td>✔ <b>3 і 4</b><br>−3 і −4<br>2 і 6<br>1 і 12</td></tr>
+<tr><td>8</td><td>Знайди корені рівняння x² − 9 = 0</td><td>Тільки 3<br>0 і 9<br>−9 і 9<br>✔ <b>−3 і 3</b></td></tr>
+<tr><td>9</td><td>Знайди корені рівняння x² + 4x = 0</td><td>Тільки −4<br>✔ <b>−4 і 0</b><br>0 і 4<br>−2 і 2</td></tr>
+<tr><td>10</td><td>Площа прямокутника 24 см², одна сторона на 2 см довша. Які сторони?</td><td>3 см і 8 см<br>2 см і 12 см<br>✔ <b>4 см і 6 см</b><br>5 см і 7 см</td></tr>
+</tbody></table>
+<p><b>Посилання на вікторину:</b> <span id="lnk-kahoot" class="mut">посилання додається</span></p><h2>5. ThingLink</h2><p>ThingLink — сервіс для мультимедійних плакатів («зображень, що говорять»): на зображення наносять маркери з текстом, посиланнями чи медіа. Для плаката «Квадратні рівняння» передбачено шість маркерів — по одному на кожен блок.</p><table><thead><tr><th style="width:10%">Маркер</th><th>Текст підказки</th></tr></thead><tbody><tr><td>1</td><td>Квадратне рівняння має вигляд ax² + bx + c = 0, де x — змінна, a, b, c — числа, a ≠ 0.</td></tr>
+<tr><td>2</td><td>У рівнянні 2x² − 7x + 3 = 0: a = 2, b = −7, c = 3. Коефіцієнт записують разом зі знаком.</td></tr>
+<tr><td>3</td><td>D = b² − 4ac. Для 2x² − 7x + 3 = 0: D = 49 − 24 = 25.</td></tr>
+<tr><td>4</td><td>x₁ = (7 − 5) / 4 = 0,5; x₂ = (7 + 5) / 4 = 3.</td></tr>
+<tr><td>5</td><td>D &gt; 0 — два корені; D = 0 — один (два рівні); D &lt; 0 — дійсних коренів немає. Сюди можна додати посилання на свою модель GeoGebra.</td></tr>
+<tr><td>6</td><td>Одна сторона ділянки на 3 м довша за іншу: x(x + 3) = 40. Корені 5 і −8; довжина додатна, тому сторони — 5 м і 8 м.</td></tr>
+</tbody></table>
+<p><b>Посилання на плакат:</b> <span id="lnk-thinglink" class="mut">посилання додається</span></p><h2>6. Сервіси в уроці</h2><table><thead><tr><th style="width:18%">Сервіс</th><th style="width:42%">Хто й коли використовує</th><th>Очікуваний ефект</th></tr></thead><tbody><tr><td>Trello</td><td>Учитель під час підготовки; групи в проєктній роботі</td><td>Видно етапи, виконавців і стан завдань</td></tr>
+<tr><td>Draw.io</td><td>Пояснення та самостійна робота</td><td>Алгоритм стає наочним</td></tr>
+<tr><td>Kahoot</td><td>Актуалізація або підсумок</td><td>Швидко видно типові помилки</td></tr>
+<tr><td>ThingLink</td><td>Повторення вдома</td><td>Учень відкриває потрібні підказки у власному темпі</td></tr>
+</tbody></table>
+<h2>7. Висновок</h2><p>У роботі розглянуто три технології блочного та диференційованого навчання і спроєктовано матеріали для чотирьох цифрових сервісів. Trello допомагає організувати підготовку, Draw.io — унаочнити алгоритм, Kahoot — перевірити знання в ігровій формі, а ThingLink — зібрати пояснення на одному плакаті. Сервіс сам по собі не забезпечує навчального результату: його потрібно добирати відповідно до мети уроку та рівня учнів.</p><h2>8. Рефлексія «3–2–1»</h2><div class="grid3"><div class="card"><div class="num">3</div><h4>Технології</h4><ul><li>Рівнева диференціація.</li><li>Модульно-блочне навчання.</li><li>Блочно-консультативне навчання.</li></ul>
+</div><div class="card"><div class="num">2</div><h4>Ідеї для практики</h4><ul><li>Завдання двох рівнів на одній дошці.</li><li>Блок-схема як пам’ятка під час розв’язування.</li></ul>
+</div><div class="card"><div class="num">1</div><h4>Трудність</h4><p>Показати всі випадки алгоритму в схемі так, щоб вона залишалася зрозумілою.</p></div></div><script>(function(){try{var p=new URLSearchParams(location.search);['trello','drawio','kahoot','thinglink'].forEach(function(k){var u=p.get(k),el=document.getElementById('lnk-'+k);if(el&&u&&/^https:\/\//.test(u)){var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=u;el.className='';el.textContent='';el.appendChild(a)}})}catch(e){}})();</script>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 · Лешко Андрій · СО(М)-31</span>
+    <span>Дисципліна «Сучасні освітні технології»</span>
+  </div>
+</footer>
+<script>try{if(window.self!==window.top){document.documentElement.className+=" embedded"}}catch(e){document.documentElement.className+=" embedded"}</script>
+</body>
+</html>
