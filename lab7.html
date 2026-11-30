@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Практична робота №7 — Лешко Андрій</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f5f7fb;color:#202124;font:16px/1.6 Roboto,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.site-header{background:linear-gradient(135deg,#0b57d0,#1a73e8 55%,#4f9cf7);color:#fff;padding:34px 0 30px}
+.uni{font-size:12px;letter-spacing:.04em;text-transform:uppercase;opacity:.85;margin-bottom:12px}
+.site-header h1{margin:0 0 6px;font-size:30px;line-height:1.2;font-weight:700}
+.site-header p{margin:0;opacity:.92;font-size:15px}
+.tabs{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid #e2e8f0}
+.tabs .wrap{display:flex;gap:8px;flex-wrap:wrap;padding:10px 20px}
+.tab{padding:9px 16px;border-radius:999px;color:#5d6b7a;font-weight:600;text-decoration:none;white-space:nowrap;font-size:15px}
+.tab:hover{background:#eef2f7;color:#202124}
+.tab.active{background:#e8f0fe;color:#0b57d0}
+main{padding:28px 0 50px}
+h2{font-size:26px;margin:0 0 6px;font-weight:700}
+h3{font-size:18px;color:#0b57d0;margin:22px 0 8px;font-weight:600}
+h4{font-size:15px;color:#0b57d0;margin:0 0 8px;font-weight:600}
+p{margin:0 0 10px}
+ul{margin:0 0 10px;padding-left:20px}
+ol{margin:0 0 10px;padding-left:22px}
+li{margin:4px 0}
+.lead{color:#5f6368;margin:0 0 18px;font-size:17px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px 18px;margin:0 0 14px;
+      box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0 16px;table-layout:fixed}
+th,td{border:1px solid #dadce0;padding:6px 8px;vertical-align:top;text-align:left;
+      overflow-wrap:anywhere;word-break:break-word}
+th{background:#eef4fd;color:#0b3f8f;font-weight:600}
+.note{background:#f1f5fd;border-left:3px solid #9dc0f5;padding:9px 12px;border-radius:0 8px 8px 0;
+      font-size:14px;color:#3c4043;margin:10px 0 14px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;
+     background:#e8f0fe;color:#0b57d0;font-weight:700;margin-bottom:8px}
+.mut{color:#5f6368;font-size:14px}
+a{color:#0b57d0}
+.cal-frame{display:block;width:100%;height:600px;border:1px solid #e2e8f0;border-radius:14px;background:#fff}
+.cal-placeholder{background:#fff;border:1px dashed #c7d3e3;border-radius:14px;padding:22px 18px;
+                 text-align:center;color:#5f6368;font-size:14px;margin:0 0 14px}
+.cal-placeholder p{margin:0 0 4px}
+footer{border-top:1px solid #e2e8f0;background:#fff;padding:20px 0 30px;color:#5f6368;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){.grid,.grid3{grid-template-columns:1fr}table{font-size:11px}}
+/* режим вбудови (Google Sites): прибираємо власну шапку, меню, плитки й колонтитул */
+html.embedded .site-header,html.embedded .tabs,html.embedded #tiles,html.embedded footer{display:none}
+html.embedded main{padding:6px 0 26px}
+html.embedded .page-title{display:none}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div class="uni">Карпатський національний університет · Кафедра математики та інформатики і методики навчання</div>
+    <h1>Сучасні освітні технології</h1>
+    <p>Портфоліо студента · Лешко Андрій · група СО(М)-31</p>
+  </div>
+</header>
+<nav class="tabs">
+  <div class="wrap">
+    <a class="tab" href="index.html">Головна</a>
+    <a class="tab" href="lab1.html">ПР №1</a>
+    <a class="tab" href="lab2.html">ПР №2</a>
+    <a class="tab" href="lab3.html">ПР №3</a>
+    <a class="tab" href="lab4.html">ПР №4</a>
+    <a class="tab" href="lab5.html">ПР №5</a>
+    <a class="tab" href="lab6.html">ПР №6</a>
+    <a class="tab active" href="lab7.html">ПР №7</a>
+    <a class="tab" href="bank.html">Ресурсний банк</a>
+  </div>
+</nav>
+<main class="wrap">
+<h2 class="page-title">Практична робота №7</h2>
+<p class="lead">Google Клас: структура курсу, теми, опитування та відеозустрічі — і аналіз професій майбутнього</p>
+
+<div class="card">
+  <h4>Мета роботи</h4>
+  <p>Опанувати Google Клас як середовище організації навчання: створити клас, упорядкувати матеріали за темами, організувати опитування учнів, розмістити довідкові ресурси та посилання на відеозустріч; проаналізувати джерела про професії майбутнього й сформулювати власну позицію.</p>
+</div>
+
+<h2>1. Що таке Google Клас</h2>
+<p>Google Клас — безкоштовне середовище для організації навчання у складі Google Workspace for Education. Учитель створює клас, запрошує учнів кодом або посиланням і публікує матеріали: завдання, запитання, оголошення, файли й посилання. Учні бачать усе в одному потоці, здають роботи й отримують оцінки та коментарі.</p>
+<p>Клас має чотири основні вкладки, і кожна виконує окрему функцію:</p>
+
+<table>
+  <thead>
+    <tr><th style="width:20%">Вкладка</th><th>Призначення</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Потік</td><td>Стрічка оголошень і завдань у хронологічному порядку; тут же розміщують посилання на відеозустріч</td></tr>
+    <tr><td>Завдання</td><td>Структурований перелік матеріалів за темами: завдання, запитання, матеріали, опитування</td></tr>
+    <tr><td>Люди</td><td>Список учителів і учнів, запрошення учасників</td></tr>
+    <tr><td>Оцінки</td><td>Зведена таблиця оцінок за всіма завданнями курсу</td></tr>
+  </tbody>
+</table>
+
+<div class="note">Головна відмінність Google Класу від звичайної папки на Диску — наявність дедлайнів, статусів «здано / не здано», оцінювання й зворотного зв’язку. Диск лише зберігає файли, Клас керує навчальним процесом.</div>
+
+<h2>2. Структура створеного класу</h2>
+<p>Клас отримав назву <b>«Дата. Пробна версія»</b>. Матеріали впорядковано трьома темами, щоб учень бачив не хаотичний список, а логіку курсу.</p>
+
+<table>
+  <thead>
+    <tr><th style="width:24%">Тема</th><th style="width:30%">Що розміщено</th><th>Навіщо</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Довідкові матеріали</td><td>Посилання на Довідковий центр Google Класу (support.google.com/edu/classroom)</td><td>Учень самостійно знаходить відповідь, не чекаючи вчителя</td></tr>
+    <tr><td>Завдання</td><td>Запитання з короткою відповіддю про роль у впровадженні Google Workspace</td><td>Зібрати дані про учасників і їхній досвід</td></tr>
+    <tr><td>Опитування</td><td>Запитання з варіантами «Так / Ні» про встановлення мобільного застосунку</td><td>Швидко оцінити технічну готовність групи</td></tr>
+  </tbody>
+</table>
+
+<h2>3. Виконання завдань</h2>
+<ol>
+  <li>Відкрити <a href="https://classroom.google.com/" target="_blank" rel="noopener">classroom.google.com</a> → <b>+ Створити клас</b> → назва «Дата. Пробна версія» → «Створити».</li>
+  <li>На сторінці потоку натиснути <b>«Налаштування»</b> (праворуч угорі) → скопіювати <b>посилання для запрошення</b>.</li>
+  <li>Перейти на вкладку <b>«Завдання»</b> → створити три теми: «Довідкові матеріали», «Завдання», «Опитування».</li>
+  <li>У темі «Опитування» — <b>«Створити» → «Запитання»</b>: текст «Чи встановили ви до свого мобільного пристрою застосунок Google Клас?», тип «Варіанти відповідей», варіанти «Так» і «Ні».</li>
+  <li>У темі «Завдання» — <b>«Запитання»</b> з типом «Коротка відповідь»: «Напишіть, будь ласка, Вашу роль у закладі освіти щодо впровадження Google Workspace».</li>
+  <li>У темі «Довідкові матеріали» — <b>«Створити» → «Матеріал»</b> → додати посилання <a href="https://support.google.com/edu/classroom" target="_blank" rel="noopener">support.google.com/edu/classroom</a>.</li>
+  <li>На сторінці <b>«Потік»</b> — <b>«Створити» → «Оголошення»</b> (або кнопка Google Meet у класі) → додати посилання на відеозустріч для студентів.</li>
+  <li>Зробити скриншот сторінки «Завдання» з усіма трьома темами й додати його до звіту.</li>
+</ol>
+
+<h2>4. Опитування в класі</h2>
+<p>Google Клас дозволяє ставити запитання двох типів, і вибір типу визначає, що вчитель отримає.</p>
+
+<table>
+  <thead>
+    <tr><th style="width:34%">Запитання</th><th style="width:22%">Тип</th><th>Що дає вчителю</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Чи встановили ви до свого мобільного пристрою застосунок Google Клас?</td><td>Варіанти відповідей (Так / Ні)</td><td>Миттєвий розподіл: скільком учням потрібна допомога зі встановленням</td></tr>
+    <tr><td>Напишіть, будь ласка, Вашу роль у закладі освіти щодо впровадження Google Workspace</td><td>Коротка відповідь</td><td>Розуміння, хто є адміністратором, хто вчителем, хто лише користувачем</td></tr>
+  </tbody>
+</table>
+
+<p>Обидва запитання мають практичний сенс: перше показує технічну готовність, друге — розподіл ролей. Разом вони дають відповідь на питання «з чого починати впровадження», не витрачаючи часу на загальні анкети.</p>
+
+<h2>5. Відеозустрічі Google Meet</h2>
+<p>Посилання на зустріч додається до класу й стає доступним усім учасникам. Учитель може створити окреме посилання для конкретного заняття або (у платних версіях) постійну кімнату, яка не змінюється від уроку до уроку.</p>
+
+<div class="note">Важливо: функція <b>постійної кімнати</b> Google Meet у класі доступна лише в Google Workspace for Education. У безкоштовному акаунті посилання доведеться створювати заново для кожної зустрічі — це варто врахувати, плануючи курс.</div>
+
+<table>
+  <thead>
+    <tr><th style="width:26%">Можливість</th><th style="width:37%">Безкоштовний акаунт</th><th>Workspace for Education</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Кількість учасників</td><td>до 100</td><td>до 100–250 залежно від тарифу</td></tr>
+    <tr><td>Тривалість зустрічі</td><td>до 60 хвилин для групи</td><td>без обмежень</td></tr>
+    <tr><td>Постійна кімната в класі</td><td>немає</td><td>є</td></tr>
+    <tr><td>Запис зустрічі</td><td>обмежено</td><td>доступний</td></tr>
+    <tr><td>Опитування й breakout-rooms</td><td>обмежено</td><td>доступні</td></tr>
+  </tbody>
+</table>
+
+<p>Для ознайомлення з новими можливостями відеозустрічей переглянуто відеоогляд: <a href="https://youtu.be/boaedJ6xCAc" target="_blank" rel="noopener">youtu.be/boaedJ6xCAc</a>. Ключове для школи — не кількість функцій, а стабільність: постійна кімната знімає щоденну рутину «надіслати нове посилання», а запис дозволяє учням, які пропустили заняття, подивитися його пізніше.</p>
+
+<h2>6. Самостійна робота: професії майбутнього</h2>
+<p>Опрацьовано добірки центрів зайнятості (ТОП-10 і ТОП-25 за «Атласом нових професій»), матеріал «100 професій майбутнього» та статті про вибір професії. Спільний висновок: списки різняться, але вимоги збігаються — робота з даними, розуміння людей, здатність швидко переучуватися й етична відповідальність.</p>
+
+<table>
+  <thead>
+    <tr><th style="width:26%">Професія</th><th style="width:38%">Суть роботи</th><th>Базові навички</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Інженер зі штучного інтелекту</td><td>Готує дані, навчає й перевіряє моделі, оцінює якість відповідей</td><td>Математика, алгоритми, статистика</td></tr>
+    <tr><td>Аналітик даних</td><td>Перетворює дані на рішення: звіти, прогнози, візуалізації</td><td>Таблиці, Python, вміння ставити запитання</td></tr>
+    <tr><td>Фахівець з кібербезпеки</td><td>Захищає системи й персональні дані, реагує на інциденти</td><td>Мережі, право, уважність</td></tr>
+    <tr><td>Біоінформатик</td><td>Аналізує геномні дані, пояснює результати медикам</td><td>Біологія, програмування, великі дані</td></tr>
+    <tr><td>Методист цифрового навчання</td><td>Проєктує онлайн-курси й оцінює їхню ефективність</td><td>Педагогіка, дизайн, аналітика</td></tr>
+    <tr><td>Інженер безпілотних систем</td><td>Керує дронами, обробляє знімки, планує маршрути</td><td>Фізика, географія, програмування</td></tr>
+    <tr><td>Фахівець з відновлюваної енергетики</td><td>Проєктує сонячні та вітрові системи, рахує окупність</td><td>Фізика, інженерія, економіка</td></tr>
+  </tbody>
+</table>
+
+<p>Власні думки щодо зв’язку покоління Альфа і професій майбутнього записано в документі «Сучасне покоління» (розділ 2 «Мої думки»). Основна теза: обирати варто не професію зі списку, а напрям, у якому є що поглиблювати, і навички, які переносяться з однієї роботи в іншу.</p>
+
+<div class="card">
+  <h4>Результати роботи</h4>
+  <ul>
+    <li>Клас «Дата. Пробна версія» — посилання для запрошення: <span id="lnk-class" class="mut">посилання додається</span></li>
+    <li>Скриншот сторінки «Завдання»: <span id="lnk-shot" class="mut">додається</span></li>
+    <li>Документ із власними думками: «СУЧАСНЕ_ПОКОЛІННЯ_Лешко.docx»</li>
+  </ul>
+  <div id="shot-box"></div>
+</div>
+
+<script>
+(function () {
+  try {
+    var p = new URLSearchParams(window.location.search);
+    var url = p.get('class');
+    var el = document.getElementById('lnk-class');
+    if (el && url) {
+      el.className = '';
+      el.innerHTML = '<a href="' + url + '" target="_blank" rel="noopener">' + url + '</a>';
+    }
+    var shot = p.get('shot');
+    if (shot) {
+      var box = document.getElementById('shot-box');
+      var el2 = document.getElementById('lnk-shot');
+      if (el2) { el2.className = ''; el2.textContent = 'переглянути нижче'; }
+      if (box) box.innerHTML = '<img src="' + shot + '" alt="Скриншот сторінки Завдання" style="max-width:100%;border:1px solid #e2e8f0;border-radius:12px;margin-top:10px">';
+    }
+  } catch (e) {}
+})();
+</script>
+
+<h2>7. Висновок</h2>
+<p>Google Клас зручний тим, що поєднує три речі, які зазвичай живуть окремо: матеріали, завдання й оцінювання. Теми впорядковують курс так, що учень бачить не список файлів, а послідовність. Опитування дають учителеві дані для рішення, а не для звіту. Головне обмеження — частина можливостей Meet доступна лише в платній версії, тому планувати відеозустрічі треба з урахуванням тарифу.</p>
+
+<h2>8. Рефлексія «3–2–1»</h2>
+<div class="grid3">
+  <div class="card">
+    <div class="num">3</div>
+    <h4>Нові інструменти</h4>
+    <ul>
+      <li>Теми в Google Класі як спосіб структурувати курс.</li>
+      <li>Запитання двох типів: варіанти й коротка відповідь.</li>
+      <li>Посилання на Meet безпосередньо в класі.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="num">2</div>
+    <h4>Ідеї для практики</h4>
+    <ul>
+      <li>Три теми на кожен курс: довідка, завдання, опитування.</li>
+      <li>Опитування на початку теми замість усного «хто зрозумів».</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="num">1</div>
+    <h4>Труднощі</h4>
+    <p>Найскладніше — не створити клас, а втримати порядок у темах, коли матеріалів стає більше десяти.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 · Лешко Андрій · СО(М)-31</span>
+    <span>Дисципліна «Сучасні освітні технології»</span>
+  </div>
+</footer>
+<script>try{if(window.self!==window.top){document.documentElement.className+=" embedded"}}catch(e){document.documentElement.className+=" embedded"}</script>
+</body>
+</html>
