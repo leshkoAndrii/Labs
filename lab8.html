@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Практична робота №8 — Лешко Андрій</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f5f7fb;color:#202124;font:16px/1.6 Roboto,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.site-header{background:linear-gradient(135deg,#0b57d0,#1a73e8 55%,#4f9cf7);color:#fff;padding:34px 0 30px}
+.uni{font-size:12px;letter-spacing:.04em;text-transform:uppercase;opacity:.85;margin-bottom:12px}
+.site-header h1{margin:0 0 6px;font-size:30px;line-height:1.2;font-weight:700}
+.site-header p{margin:0;opacity:.92;font-size:15px}
+.tabs{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid #e2e8f0}
+.tabs .wrap{display:flex;gap:8px;flex-wrap:wrap;padding:10px 20px}
+.tab{padding:9px 16px;border-radius:999px;color:#5d6b7a;font-weight:600;text-decoration:none;white-space:nowrap;font-size:15px}
+.tab:hover{background:#eef2f7;color:#202124}
+.tab.active{background:#e8f0fe;color:#0b57d0}
+main{padding:28px 0 50px}
+h2{font-size:26px;margin:0 0 6px;font-weight:700}
+h3{font-size:18px;color:#0b57d0;margin:22px 0 8px;font-weight:600}
+h4{font-size:15px;color:#0b57d0;margin:0 0 8px;font-weight:600}
+p{margin:0 0 10px}
+ul{margin:0 0 10px;padding-left:20px}
+ol{margin:0 0 10px;padding-left:22px}
+li{margin:4px 0}
+.lead{color:#5f6368;margin:0 0 18px;font-size:17px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px 18px;margin:0 0 14px;
+      box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0 16px;table-layout:fixed}
+th,td{border:1px solid #dadce0;padding:6px 8px;vertical-align:top;text-align:left;
+      overflow-wrap:anywhere;word-break:break-word}
+th{background:#eef4fd;color:#0b3f8f;font-weight:600}
+.note{background:#f1f5fd;border-left:3px solid #9dc0f5;padding:9px 12px;border-radius:0 8px 8px 0;
+      font-size:14px;color:#3c4043;margin:10px 0 14px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;
+     background:#e8f0fe;color:#0b57d0;font-weight:700;margin-bottom:8px}
+.mut{color:#5f6368;font-size:14px}
+a{color:#0b57d0}
+.cal-frame{display:block;width:100%;height:600px;border:1px solid #e2e8f0;border-radius:14px;background:#fff}
+.cal-placeholder{background:#fff;border:1px dashed #c7d3e3;border-radius:14px;padding:22px 18px;
+                 text-align:center;color:#5f6368;font-size:14px;margin:0 0 14px}
+.cal-placeholder p{margin:0 0 4px}
+footer{border-top:1px solid #e2e8f0;background:#fff;padding:20px 0 30px;color:#5f6368;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){.grid,.grid3{grid-template-columns:1fr}table{font-size:11px}}
+/* режим вбудови (Google Sites): прибираємо власну шапку, меню, плитки й колонтитул */
+html.embedded .site-header,html.embedded .tabs,html.embedded #tiles,html.embedded footer{display:none}
+html.embedded main{padding:6px 0 26px}
+html.embedded .page-title{display:none}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div class="uni">Карпатський національний університет · Кафедра математики та інформатики і методики навчання</div>
+    <h1>Сучасні освітні технології</h1>
+    <p>Портфоліо студента · Лешко Андрій · група СО(М)-31</p>
+  </div>
+</header>
+<nav class="tabs">
+  <div class="wrap">
+    <a class="tab" href="index.html">Головна</a>
+    <a class="tab" href="lab1.html">ПР №1</a>
+    <a class="tab" href="lab2.html">ПР №2</a>
+    <a class="tab" href="lab3.html">ПР №3</a>
+    <a class="tab" href="lab4.html">ПР №4</a>
+    <a class="tab" href="lab5.html">ПР №5</a>
+    <a class="tab" href="lab6.html">ПР №6</a>
+    <a class="tab" href="lab7.html">ПР №7</a>
+    <a class="tab active" href="lab8.html">ПР №8</a>
+    <a class="tab" href="bank.html">Ресурсний банк</a>
+  </div>
+</nav>
+<main class="wrap">
+<h2 class="page-title">Практична робота №8</h2>
+<p class="lead">Google Клас: тема «Практичні завдання», копії файлів для кожного студента та контрольна робота з вбудованою формою</p>
+
+<div class="card">
+  <h4>Мета роботи</h4>
+  <p>Навчитися організовувати в Google Класі повний цикл практичної роботи: окрема тема для завдань, завдання з прикріпленими ресурсами, файл-заготовка з копією для кожного студента, контрольна робота з вбудованою Google Формою та коректне подання результатів через посилання й скриншот.</p>
+</div>
+
+<h2>1. Навіщо окрема тема «Практичні завдання»</h2>
+<p>У попередній роботі клас було поділено на три теми: «Довідкові матеріали», «Завдання», «Опитування». Практика показала, що тема «Завдання» швидко переповнюється: у ній змішуються і короткі запитання, і великі роботи з файлами. Тому з'являється четверта тема — <b>«Практичні завдання»</b>, у якій лежать лише роботи, що оцінюються.</p>
+
+<table>
+  <thead>
+    <tr><th style="width:26%">Тема</th><th style="width:32%">Що містить</th><th>Логіка для студента</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Довідкові матеріали</td><td>Посилання на довідкові центри Google</td><td>«Тут я шукаю відповідь, якщо не зрозумів»</td></tr>
+    <tr><td>Практичні завдання</td><td>Роботи з файлами, ресурсами й дедлайном</td><td>«Тут я виконую і здаю»</td></tr>
+    <tr><td>Завдання</td><td>Короткі запитання</td><td>«Тут я відповідаю швидко»</td></tr>
+    <tr><td>Опитування</td><td>Анкети й тести</td><td>«Тут я висловлюю думку або перевіряю себе»</td></tr>
+  </tbody>
+</table>
+
+<div class="note">Правило, яке варто взяти за звичку: одна тема — одне призначення матеріалів. Якщо в темі з'являється другий тип робіт, це сигнал створити нову тему, а не перейменовувати стару.</div>
+
+<h2>2. Завдання з прикріпленими ресурсами</h2>
+<p>Завдання в темі «Практичні завдання» містить не лише текст інструкції, а й усе, що потрібно для роботи: презентацію з теорією, відео-пояснення та інтерактивну вправу для самоперевірки.</p>
+
+<table>
+  <thead>
+    <tr><th style="width:24%">Ресурс</th><th style="width:18%">Тип</th><th>Навіщо прикріплений</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Презентація «Алгоритми з повторенням. Цикл while»</td><td>Google Презентація</td><td>Теорія в стислому вигляді: 12 слайдів замість 12 хвилин пояснення</td></tr>
+    <tr><td>Відео «Цикл while за 7 хвилин»</td><td>YouTube / Google Диск</td><td>Учень переглядає у власному темпі, може повернутися до складного місця</td></tr>
+    <tr><td>Вправа «Скільки разів виконається цикл?»</td><td>LearningApps</td><td>Миттєва самоперевірка перед тим, як братися до коду</td></tr>
+    <tr><td>Файл-заготовка для практичної роботи</td><td>Google Документ</td><td>Основа, з якої кожен студент отримує власну копію</td></tr>
+  </tbody>
+</table>
+
+<p>Кількість ресурсів не є показником якості. Три-чотири матеріали різного типу (читати, дивитися, тренуватися, працювати) закривають різні способи сприйняття — і саме це, а не двадцять посилань, зменшує кількість запитань «а що робити?».</p>
+
+<h2>3. Копія файлу-заготовки та доступ «Можуть переглядати»</h2>
+<p>Для роботи використано файл-заготовку за посиланням <a href="https://cutt.ly/1htauE8" target="_blank" rel="noopener">cutt.ly/1htauE8</a>. Порядок дій:</p>
+<ol>
+  <li>Відкрити заготовку за посиланням (потрібен акаунт Google).</li>
+  <li>Меню <b>«Файл» → «Створити копію»</b> — копія з'являється на власному Диску.</li>
+  <li>У копії натиснути <b>«Надати доступ»</b> → <b>«Усі, хто має посилання»</b> → роль <b>«Можуть переглядати»</b> → «Копіювати посилання».</li>
+</ol>
+
+<table>
+  <thead>
+    <tr><th style="width:30%">Рівень доступу</th><th style="width:34%">Що може отримувач</th><th>Коли доречно</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Можуть переглядати</td><td>Читати, але не змінювати; може зробити власну копію</td><td>Заготовка, шаблон, інструкція — саме цей випадок</td></tr>
+    <tr><td>Можуть коментувати</td><td>Читати й залишати коментарі</td><td>Взаємооцінювання, рецензування робіт</td></tr>
+    <tr><td>Можуть редагувати</td><td>Змінювати текст і структуру</td><td>Спільна робота над одним документом</td></tr>
+  </tbody>
+</table>
+
+<div class="note">«Можуть переглядати» — не обмеження, а захист: оригінал залишається незмінним, а кожен студент працює у власній копії. Якщо дати «Можуть редагувати», перший, хто відкриє файл, зіпсує шаблон для всіх.</div>
+
+<h2>4. Завдання «Підсумкова робота» та режим «Скопіювати для кожного студента»</h2>
+<p>Завдання створюється кнопкою <b>«Створити» → «Завдання»</b>. До нього додається файл із копії:</p>
+<ol>
+  <li>У формі завдання натиснути <b>«Додати» → Google Диск</b>.</li>
+  <li>Обрати файл-копію (не оригінал заготовки).</li>
+  <li>У випадаючому списку праворуч від назви файлу вибрати <b>«Створити копію для кожного студента»</b>.</li>
+  <li>Заповнити назву «Підсумкова робота», інструкцію, дедлайн і бали → «Завдання».</li>
+</ol>
+
+<table>
+  <thead>
+    <tr><th style="width:28%">Параметр</th><th style="width:36%">Звичайне прикріплення</th><th>Копія для кожного студента</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Хто редагує файл</td><td>Усі відкривають один і той самий документ</td><td>Кожен отримує власний документ</td></tr>
+    <tr><td>Права</td><td>Залежать від налаштувань спільного доступу</td><td>Студент — власник своєї копії, учитель — редактор</td></tr>
+    <tr><td>Ризик зіпсувати шаблон</td><td>Високий</td><td>Відсутній</td></tr>
+    <tr><td>Коли доречно</td><td>Довідковий матеріал, спільна таблиця</td><td>Індивідуальна робота, яка оцінюється</td></tr>
+  </tbody>
+</table>
+
+<p>Механіка проста: Google Клас під час першого відкриття завдання студентом сам створює копію файлу на його Диску, перейменовує її за шаблоном «Назва — Прізвище Ім'я» і додає права. Учитель бачить кожну копію окремо у вкладці «Завдання» й у зведенні «Оцінки».</p>
+
+<h2>5. Довідкові матеріали: сайт Google Україна</h2>
+<p>До теми «Довідкові матеріали» додано посилання на офіційний сайт Google для освіти українською — <a href="https://edu.google.com/intl/uk/" target="_blank" rel="noopener">edu.google.com/intl/uk</a>, а також на Довідковий центр (<a href="https://support.google.com/a/users?hl=uk" target="_blank" rel="noopener">support.google.com/a/users</a>). Різниця між ними принципова: сайт розповідає, <i>що</i> вміє платформа, довідковий центр — <i>як</i> це зробити крок за кроком.</p>
+
+<h2>6. Контрольна робота з вбудованою формою</h2>
+<p>Контрольна робота створюється як звичайне завдання, до якого прикріплено Google Форму з тестовими запитаннями. У формі вмикається режим «Тест»: кожному запитанню призначається правильна відповідь і бали, після чого оцінка виставляється автоматично.</p>
+
+<table>
+  <thead>
+    <tr><th style="width:30%">Налаштування форми</th><th>Значення для цієї роботи</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Режим</td><td>Тест (автоматичне оцінювання)</td></tr>
+    <tr><td>Кількість запитань</td><td>10: 6 з одним варіантом, 2 з кількома, 2 відкриті</td></tr>
+    <tr><td>Бали</td><td>По 1 балу за закрите, по 2 — за відкрите; максимум 14</td></tr>
+    <tr><td>Показ результату</td><td>Одразу після надсилання, з правильними відповідями</td></tr>
+    <tr><td>Збір адрес</td><td>Увімкнено (акаунт домену закладу)</td></tr>
+    <tr><td>Обмеження</td><td>Одна відповідь на студента, перемішати запитання</td></tr>
+  </tbody>
+</table>
+
+<p>Вбудована форма зручна тим, що студент не переходить на інший сайт: запитання відкриваються прямо в завданні, а оцінка з'являється в журналі Класу. Водночас відкриті запитання варто перевіряти вручну — автоматичне оцінювання порівнює текст, а не сенс.</p>
+
+<h2>7. Покроковий чекліст виконання</h2>
+<ol>
+  <li>Відкрити клас «Дата. Пробна версія» → вкладка «Завдання».</li>
+  <li>Створити тему <b>«Практичні завдання»</b>.</li>
+  <li>У темі створити завдання з обраної тематики; додати презентацію, відео та вправу.</li>
+  <li>Відкрити заготовку <a href="https://cutt.ly/1htauE8" target="_blank" rel="noopener">cutt.ly/1htauE8</a> → «Файл» → «Створити копію».</li>
+  <li>Для копії встановити доступ «Усі, хто має посилання — Можуть переглядати».</li>
+  <li>Створити завдання <b>«Підсумкова робота»</b>: «Додати» → Google Диск → обрати копію → «Створити копію для кожного студента».</li>
+  <li>Додати до «Довідкових матеріалів» посилання на сайт Google Україна.</li>
+  <li>Створити контрольну роботу із вбудованою Google Формою (режим «Тест»).</li>
+  <li>Зробити скриншот сторінки «Завдання» з усіма темами й завданнями.</li>
+  <li>Скопіювати посилання для запрошення («Налаштування» → «Керування учасниками»).</li>
+  <li>Додати посилання й скриншот у розділ «Ваша робота» та натиснути <b>«Здати»</b>.</li>
+</ol>
+
+<div class="card">
+  <h4>Результати роботи</h4>
+  <ul>
+    <li>Посилання для запрошення до класу: <span id="lnk-class" class="mut">додається</span></li>
+    <li>Контрольна робота (Google Форма): <span id="lnk-form" class="mut">додається</span></li>
+    <li>Скриншот сторінки «Завдання»: <span id="lnk-shot" class="mut">додається</span></li>
+  </ul>
+  <div id="shot-box"></div>
+</div>
+
+<script>
+(function () {
+  try {
+    var p = new URLSearchParams(window.location.search);
+    function link(id, val, label) {
+      var el = document.getElementById(id);
+      if (el && val) {
+        el.className = '';
+        el.innerHTML = '<a href="' + val + '" target="_blank" rel="noopener">' + (label || val) + '</a>';
+      }
+    }
+    link('lnk-class', p.get('class'));
+    link('lnk-form', p.get('form'));
+    var shot = p.get('shot');
+    if (shot) {
+      var el2 = document.getElementById('lnk-shot');
+      var box = document.getElementById('shot-box');
+      if (el2) { el2.className = ''; el2.textContent = 'переглянути нижче'; }
+      if (box) box.innerHTML = '<img src="' + shot + '" alt="Скриншот сторінки Завдання" style="max-width:100%;border:1px solid #e2e8f0;border-radius:12px;margin-top:10px">';
+    }
+  } catch (e) {}
+})();
+</script>
+
+<h2>8. Висновок</h2>
+<p>Google Клас дає змогу провести повний цикл практичної роботи без сторонніх сервісів: тема впорядковує матеріали, прикріплені ресурси закривають різні способи сприйняття, режим «Створити копію для кожного студента» знімає проблему зіпсованого шаблону, а вбудована форма перетворює контрольну на автоматизований тест. Головне, що засвоєно: технічні налаштування мають сенс лише тоді, коли вони відповідають педагогічній меті — індивідуальній роботі, самостійному темпу й об'єктивній перевірці.</p>
+
+<h2>9. Рефлексія «3–2–1»</h2>
+<div class="grid3">
+  <div class="card">
+    <div class="num">3</div>
+    <h4>Нові прийоми</h4>
+    <ul>
+      <li>Окрема тема для робіт, що оцінюються.</li>
+      <li>Режим «Створити копію для кожного студента».</li>
+      <li>Контрольна робота як вбудована Google Форма в режимі «Тест».</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="num">2</div>
+    <h4>Ідеї для практики</h4>
+    <ul>
+      <li>Шаблон із порожніми полями + копія для кожного — замість усних інструкцій.</li>
+      <li>Форма-тест із перемішаними запитаннями для підсумкового контролю.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="num">1</div>
+    <h4>Труднощі</h4>
+    <p>Найбільше уваги вимагає не створення копії, а перевірка прав доступу: одна помилка з «Можуть редагувати» — і шаблон зіпсовано для всього класу.</p>
+  </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 · Лешко Андрій · СО(М)-31</span>
+    <span>Дисципліна «Сучасні освітні технології»</span>
+  </div>
+</footer>
+<script>try{if(window.self!==window.top){document.documentElement.className+=" embedded"}}catch(e){document.documentElement.className+=" embedded"}</script>
+</body>
+</html>
